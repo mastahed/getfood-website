@@ -1456,6 +1456,7 @@ p {
   --logo-height: 140px;  /* adjust height here */
 }
 
+
 /* Partner Section */
 .partner-section {
   background: #fff;
@@ -1548,6 +1549,28 @@ p {
   left: -150px;
   display: none;
 }
+ .store-btn {
+    background-color: #e30613;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 500;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    margin: 0px 0.5rem;
+  }
+  .store-btn i{
+    margin: 0 0.5rem;
+  }
+  .store-btn:hover {
+    background-color: #fd2534 !important;
+    transform: translateY(-2px);
+    color: #ffffff;
+  }
+  .store-btn i {
+    font-size: 18px;
+  }
 
 @media only screen and (min-width: 1200px) and (max-width: 1399px) {
   .hero-section {
