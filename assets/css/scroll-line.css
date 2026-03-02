@@ -1,0 +1,130 @@
+/* ============================================================
+   SCROLL LINE  v4  —  Desktop + Mobile
+   ============================================================ */
+
+body {
+  position: relative; /* SVG anchor */
+}
+
+#scroll-line-svg {
+  pointer-events: none;
+  z-index: 0;
+  /* Width/height/position set inline by JS to match exact page size */
+}
+
+/* GPU hint for smooth dash-offset repaints */
+#scroll-line-path,
+#scroll-line-glow {
+  will-change: stroke-dashoffset;
+}
+
+/* Dot transition for fade in/out at scroll extremes */
+#scroll-line-dot {
+  transition: opacity 0.15s ease;
+}
+
+/* ── Tablet (769px – 1024px) ── */
+@media (max-width: 1024px) and (min-width: 769px) {
+  #scroll-line-path {
+    stroke-width: 3.5 !important;
+  }
+  #scroll-line-glow {
+    stroke-width: 8 !important;
+    opacity: 0.16 !important;
+  }
+}
+
+/* ── Mobile (≤ 768px) ── */
+@media (max-width: 768px) {
+  /* JS already sets thinner stroke-width via attribute,
+       but override here too as a safety net */
+  #scroll-line-path {
+    stroke-width: 2.5 !important;
+  }
+  #scroll-line-glow {
+    stroke-width: 6 !important;
+    opacity: 0.13 !important;
+  }
+  #scroll-line-dot {
+    r: 4 !important;
+  }
+}
+
+/* ── Very small phones (≤ 380px) — ultra-thin ── */
+@media (max-width: 380px) {
+  #scroll-line-path {
+    stroke-width: 2 !important;
+  }
+  #scroll-line-glow {
+    opacity: 0.1 !important;
+  }
+}
+
+/* ============================================================
+     SCROLL LINE HOVER — triggered by JS when dot passes near a card
+     Mirrors the existing :hover styles so cards react as if hovered.
+     transition: matches what main.css already uses on these elements.
+     ============================================================ */
+
+/* Service cards */
+.single-service.scroll-line-hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px rgba(209, 51, 58, 0.18);
+  border-color: rgba(209, 51, 58, 0.35);
+}
+.single-service.scroll-line-hover .service-icon {
+  background: var(--color-primary, #d1333a);
+  color: #fff;
+}
+.single-service {
+  transition: transform 0.32s ease, box-shadow 0.32s ease,
+    border-color 0.32s ease;
+}
+.single-service .service-icon {
+  transition: background 0.28s ease, color 0.28s ease;
+}
+
+/* Delivery / Nationwide section images */
+.delivery-section.scroll-line-hover .delivery-img img,
+.delivery-section.scroll-line-hover .delivery-img {
+  transform: scale(1.03);
+  filter: drop-shadow(0 12px 32px rgba(209, 51, 58, 0.2));
+}
+.delivery-section .delivery-img img,
+.delivery-section .delivery-img {
+  transition: transform 0.36s ease, filter 0.36s ease;
+}
+
+/* About section */
+#about.scroll-line-hover .about-img img {
+  transform: scale(1.03) rotate(-1deg);
+  filter: drop-shadow(0 10px 28px rgba(209, 51, 58, 0.18));
+}
+#about .about-img img {
+  transition: transform 0.36s ease, filter 0.36s ease;
+}
+
+/* How it works / Fast delivery */
+#how.scroll-line-hover .delivery-img img {
+  transform: scale(1.03);
+  filter: drop-shadow(0 10px 28px rgba(209, 51, 58, 0.18));
+}
+#how .delivery-img img {
+  transition: transform 0.36s ease, filter 0.36s ease;
+}
+
+/* Contactless / Received section */
+#received.scroll-line-hover .about-img img {
+  transform: scale(1.03) rotate(1deg);
+  filter: drop-shadow(0 10px 28px rgba(209, 51, 58, 0.18));
+}
+#received .about-img img {
+  transition: transform 0.36s ease, filter 0.36s ease;
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  #scroll-line-svg {
+    display: none !important;
+  }
+}

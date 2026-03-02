@@ -1,563 +1,972 @@
 <!DOCTYPE html>
-<html class="no-js" lang="">
-  <head>
-    <meta charset="utf-8" />
-    <meta http-equiv="x-ua-compatible" content="ie=edge" />
-    <title>GetFOOD - GetApp Business</title>
-    <meta name="description" content="" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="shortcut icon" type="image/x-icon" href="assets\img\logo\getfood.png"/>
-    <!-- Place favicon.ico in the root directory -->
+<html lang="en">
 
-    <!-- ========================= CSS here ========================= -->
-    <link rel="stylesheet" href="assets/css/bootstrap-5.0.0-alpha-2.min.css" />
-    <link rel="stylesheet" href="assets/css/LineIcons.2.0.css" />
-    <link rel="stylesheet" href="assets/css/animate.css" />
-    <link rel="stylesheet" href="assets/css/main.css" />
-  </head>
-  <body>
-    <!--[if lte IE 9]>
-      <p class="browserupgrade">
-        You are using an <strong>outdated</strong> browser. Please
-        <a href="https://browsehappy.com/">upgrade your browser</a> to improve
-        your experience and security.
-      </p>
-    <![endif]-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GetFood - food, shops, and more</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="shortcut icon" type="image/x-icon" href="assets/img/logo/getfood.png" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
-    <!-- ========================= preloader start ========================= -->
-    <div class="preloader">
-      <div class="loader">
-        <div class="ytp-spinner">
-          <div class="ytp-spinner-container">
-            <div class="ytp-spinner-rotator">
-              <div class="ytp-spinner-left">
-                <div class="ytp-spinner-circle"></div>
-              </div>
-              <div class="ytp-spinner-right">
-                <div class="ytp-spinner-circle"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-	  <p class="text-center loading-text"><span></span></p>
-    </div>
-		<!-- preloader end -->
-		
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
 
-    <!-- ========================= header start ========================= -->
-    <header class="header">
-      <div class="navbar-area">
-        <div class="container">
-          <div class="row align-items-center">
-            <div class="col-lg-12">
-              <nav class="navbar navbar-expand-lg">
-                <a class="navbar-brand" href="index.html">
-                  <img src="assets\img\logo\GetFood Logo.png" alt="Logo" />
-                </a>
-                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                  <span class="toggler-icon"></span>
-                  <span class="toggler-icon"></span>
-                  <span class="toggler-icon"></span>
-                </button>
+<body>
 
-                <div class="collapse navbar-collapse sub-menu-bar" id="navbarSupportedContent">
-                  <ul id="nav" class="navbar-nav ml-auto">
-                    <li class="nav-item">
-                      <a class="page-scroll" href="#home">Home</a>
-                    </li>
-                    <li class="nav-item">
-                      <a class="page-scroll" href="#services">Services</a>
-                    </li>
-                    <li class="nav-item">
-                      <a class="page-scroll" href="#about">About</a>
-                    </li>
-                    <li class="nav-item">
-                      <a class="page-scroll" href="#how">How It Works</a>
-                    </li>
-                  </ul>
-                </div>
-                <!-- navbar collapse -->
-              </nav>
-              <!-- navbar -->
-            </div>
-          </div>
-          <!-- row -->
-        </div>
-        <!-- container -->
-      </div>
-      <!-- navbar area -->
-    </header>
-    <!-- ========================= header end ========================= -->
-
-    <!-- ========================= hero-section start ========================= -->
-    <section id="home" class="hero-section">
-			<div class="hero-shape">
-				<img src="assets/img/hero/hero-shape.svg" alt="" class="shape">
-			</div>
-      <div class="container">
-        <div class="row align-items-center">
-          <div class="col-lg-6">
-            <div class="hero-content">
-              <h1 class="wow fadeInUp" data-wow-delay=".2s" style="color: #d1333a;"><span style="color: black;">Equip Your Business with</span> GetFood! </h1>
-              <p class="wow fadeInUp" data-wow-delay=".4s">
-                Top-quality online business monitoring tools and order management system all-in-one.
-              </p>
-              <a href="https://tinyurl.com/supergetapp " rel="nofollow" class="main-btn btn-hover wow fadeInUp" data-wow-delay=".6s">Download Now</a>
-            </div>
-					</div>
-					<div class="col-lg-6">
-  <div class="hero-img wow fadeInUp" data-wow-delay=".5s">
-    <img src="assets/img/banner/getapp-banner.png" alt="" style="border-radius: 20px; width: 100%; height: auto;">
+  <!-- INTRO OVERLAY: bg + line ONLY -->
+  <div id="intro-overlay">
+    <div class="intro-line"></div>
   </div>
-</div>
 
-        </div>
+  <!-- OVERLAY WORDS: fixed to viewport center, only visible during intro -->
+  <div class="overlay-words" id="overlay-words">
+    <div class="ow-clip-left">
+      <div class="logo-get-group" id="ow-get-group"
+        style="display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 16px;">
+        <img src="assets/img/logo/getfood_logo_circle.png" alt="" class="img-word" id="ow-logo"
+          style="height:clamp(80px,15vw,170px);">
+        <img src="assets/img/text/get-text.png" alt="Get" class="img-word desktop-only" id="ow-get"
+          style="margin-top: 0;">
       </div>
-    </section>
-		<!-- ========================= hero-section end ========================= -->
-
-    	<!-- ========================= partners-section start ========================= -->
-		<section id="partner" class="partner-section pt-150 pb-50">
-			<h6 class="client_title_two text-center wow fadeInUp" style="color: black;" data-wow-delay="0.1s">
-			  Trusted and recognized by multiple companies
-			</h6>
-		  
-			<div class="marquee wow fadeInUp" data-wow-delay="0.3s">
-				<div class="marquee wow fadeInUp" data-wow-delay="0.3s">
-					<div class="marquee-track">
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\afe-trimo.jpg" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\ahras-pizza-Photoroom.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\bisnok-Photoroom.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets/img/Merchant Logo/brewhouse.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\cal-tacos-Photoroom.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\chemist-tea.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\dexters-pizza.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\dixons-burger.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\don-joaquin.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\dongmans-bellychon-Photoroom.png" alt=""></div></div>
-	
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\egg-masarap.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\eggciting-snackbar-Photoroom.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\emiks.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\green-leaf-Photoroom.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\hoy-lugaw-Photoroom.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\hacienda.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\hukad.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\johans-calamares.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\jucy-pizza-Photoroom.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\kahoy-grillhouse-Photoroom.png" alt=""></div></div>
-	
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\kapalihan.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\kfc.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\kofinos.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\la-lemon.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\lantaw.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\lemonbay.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\macchiato.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\mang-kaloy.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\max-mango.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\mr.ferd.png" alt=""></div></div>
-	
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\n-joys.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\pastax.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\potato-corner.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\raf&nats.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\ragos.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\shakas-Photoroom.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box" style="filter: drop-shadow(1px 0 0 rgb(143, 143, 143))
-						drop-shadow(-1px 0 0 rgb(143, 143, 143))
-						drop-shadow(0 1px 0 rgb(143, 143, 143))
-						drop-shadow(0 -1px 0 rgb(143, 143, 143));"><img src="assets\img\Merchant Logo\siaton-farm.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\sizzlogan.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\smiles-hamburger.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\socials.png" alt=""></div></div>
-	
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\special-empanada-Photoroom.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\tea-saurus.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\the-crunch.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\thirstea.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\travis.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\xiahs-sushi.png" alt=""></div></div>
-
-					  <!-- ========================= partners-section end ========================= -->
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\afe-trimo.jpg" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\ahras-pizza-Photoroom.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\bisnok-Photoroom.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets/img/Merchant Logo/brewhouse.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\cal-tacos-Photoroom.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\chemist-tea.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\dexters-pizza.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\dixons-burger.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\don-joaquin.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\dongmans-bellychon-Photoroom.png" alt=""></div></div>
-	
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\egg-masarap.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\eggciting-snackbar-Photoroom.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\emiks.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\green-leaf-Photoroom.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\hoy-lugaw-Photoroom.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\hacienda.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\hukad.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\johans-calamares.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\jucy-pizza-Photoroom.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\kahoy-grillhouse-Photoroom.png" alt=""></div></div>
-	
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\kapalihan.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\kfc.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\kofinos.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\la-lemon.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\lantaw.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\lemonbay.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\macchiato.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\mang-kaloy.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\max-mango.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\mr.ferd.png" alt=""></div></div>
-	
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\n-joys.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\pastax.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\potato-corner.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\raf&nats.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\ragos.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\shakas-Photoroom.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box" style="filter: drop-shadow(1px 0 0 rgb(143, 143, 143))
-						drop-shadow(-1px 0 0 rgb(143, 143, 143))
-						drop-shadow(0 1px 0 rgb(143, 143, 143))
-						drop-shadow(0 -1px 0 rgb(143, 143, 143));"><img src="assets\img\Merchant Logo\siaton-farm.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\sizzlogan.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\smiles-hamburger.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\socials.png" alt=""></div></div>
-	
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\special-empanada-Photoroom.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\tea-saurus.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\the-crunch.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\thirstea.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\travis.png" alt=""></div></div>
-					  <div class="slide"><div class="logo-box"><img src="assets\img\Merchant Logo\xiahs-sushi.png" alt=""></div></div>
-
-					</div>
-				  </div>
-			</div>
-		  </section>
-		  
-		<!-- ========================= partners-section end ========================= -->
-
-		<!-- ========================= service-section start ========================= -->
-		<section id="services" class="service-section pt-100">
-			<div class="container">
-				<div class="row justify-content-center">
-					<div class="col-xl-6 col-lg-8">
-					<div class="section-title text-center mb-70">
-						<span class="wow fadeInUp" data-wow-delay=".2s">Delivery Services</span>
-						<h1 class="wow fadeInUp" data-wow-delay=".4s">All Essentials You Need</h1>
-					</div>
-					</div>
-				</div>
-				<div class="row">
-					<div class="col-lg-4 col-md-6">
-						<div class="single-service wow fadeInUp" data-wow-delay=".2s">
-							<div class="icon">
-							<img src="assets/img/service/service-icon-1.svg" alt="">
-							</div>
-							<div class="content">
-							<h3>Food</h3>
-							<p>Order your favorite meals from local restaurants and get them delivered hot and fresh to your door.</p>
-							</div>
-						</div>
-					</div>
-					<div class="col-lg-4 col-md-6">
-						<div class="single-service wow fadeInUp" data-wow-delay=".4s">
-						  <div class="icon">
-							<img src="assets/img/service/service-icon-2.svg" alt="Grocery">
-						  </div>
-						  <div class="content">
-							<h3>Fresh Produce</h3>
-							<p>Get fresh produce and daily essentials delivered straight to your doorstep with ease and convenience.</p>
-						  </div>
-						</div>
-					</div>
-					<div class="col-lg-4 col-md-6">
-						<div class="single-service wow fadeInUp" data-wow-delay=".6s">
-							<div class="icon">
-							  <img src="assets\img\service\package-delivery-svgrepo-com.svg" alt="Package Delivery">
-							</div>
-							<div class="content">
-							  <h3>Package Delivery</h3>
-							  <p>Fast and secure package delivery right to your doorstep, anytime you need it.</p>
-							</div>
-						  </div>
-					</div>
-					<div class="col-lg-4 col-md-6">
-						<div class="single-service wow fadeInUp" data-wow-delay=".2s">
-							<div class="icon">
-							  <!-- Replace with your own nationwide/shop icon -->
-							  <img src="assets\img\service\shopping-cart-5-svgrepo-com.svg" alt="Nationwide Pabili">
-							</div>
-							<div class="content">
-							  <h3>Nationwide Pabili</h3>
-							  <p>Shop and purchase products from anywhere in the country, delivered straight to your doorstep.</p>
-							</div>
-						  </div>						  
-					</div>
-					<div class="col-lg-4 col-md-6">
-						<div class="single-service wow fadeInUp" data-wow-delay=".4s">
-							<div class="icon">
-							<img src="assets\img\service\packages-svgrepo-com.svg" alt="Wholesale Delivery">
-							</div>
-							<div class="content">
-							<h3>Wholesale Delivery</h3>
-							<p>Order in bulk and enjoy convenient wholesale delivery services, ensuring businesses and resellers get the supplies they need at competitive prices.</p>
-							</div>
-						</div>
-					</div>
-
-					<div class="col-lg-4 col-md-6">
-						<div class="single-service wow fadeInUp" data-wow-delay=".6s">
-						  <div class="icon">
-							<img src="assets/img/service/online-shopping-ecommerce-svgrepo-com.svg" alt="Online Shopping">
-						  </div>
-						  <div class="content">
-							<h3>Online Shopping</h3>
-							<p>Enjoy the convenience of buying your favorite products online and have them delivered straight to your door.</p>
-						  </div>
-						</div>
-					  </div>
-					  
-				</div>
-				</div>
-		</section>
-		<!-- ========================= service-section end ========================= -->
-
-		<!-- ========================= NationwideBanner-section start ========================= -->
-		<section id="how" class="delivery-section pt-150">
-  <div class="container">
-    <div class="row align-items-center">
-      <div class="col-lg-5">
-        <div class="delivery-content">
-          <div class="section-title">
-            <span class="wow fadeInUp" data-wow-delay=".2s" style="color: #e30613;">Nationwide Delivery</span>
-            <h1 class="mb-35 wow fadeInUp" data-wow-delay=".4s">More Stores, Easier Payments, Faster Service</h1>
-            <p class="mb-35 wow fadeInUp" data-wow-delay=".6s">
-              From local favorites to PASALUBONG treats — we'll bring them to your doorstep anywhere in the Philippines!
-            </p>
-
-            <!-- Download Buttons -->
-			 <div>
-				<span class="wow fadeInUp" data-wow-delay=".2s" style="color: #e30613;">Order through our app now!</span>
-				<div class="download-btns d-flex flex-wrap align-items-center gap-3 wow fadeInUp" data-wow-delay=".8s">
-				<a href="https://tinyurl.com/supergetapp" class="store-btn d-flex align-items-center justify-content-center">
-					<i class="lni lni-apple me-2"></i> App Store
-				</a>
-				<a href="https://tinyurl.com/supergetapp" class="store-btn d-flex align-items-center justify-content-center">
-					<i class="lni lni-play-store me-2"></i> Play Store
-				</a>
-				<a href="https://tinyurl.com/supergetapp" target="_blank" class="store-btn d-flex align-items-center justify-content-center">
-					<img src="assets/img/logo/huawei-logo.png" alt="AppGallery" 
-						style="width: 22px; height: auto; filter: brightness(0) invert(1); margin-right: 8px;">
-					AppGallery
-				</a>
-				</div>
-			</div>
-            <!-- End Buttons -->
-          </div>
-        </div>
-      </div>
-
-      <div class="col-lg-7 order-first order-lg-last">
-        <div class="delivery-img wow fadeInUp" data-wow-delay=".5s">
-          <img src="assets\img\banner\Tarp design- Final.png" alt="Nationwide Delivery Banner">
-        </div>
+    </div>
+    <div class="ow-clip-right">
+      <div class="mobile-food-group" id="ow-food-group">
+        <img src="assets/img/text/get-text.png" alt="Get" class="img-word mobile-only" id="ow-get-mobile"
+          style="margin-top: 0;">
+        <img src="assets/img/text/food-text.png" alt="Food" class="img-word" id="ow-food">
       </div>
     </div>
   </div>
-</section>
 
-		<!-- ========================= dNationwideBanner-section end ========================= -->
+  <nav>
+    <div class="logo">
+      <img src="assets/img/logo/GetFood Logo Transparent.png" alt="GetFood Logo"
+        style="cursor: pointer; height: 40px; width: auto;" onclick="window.scrollTo(0,0)">
+    </div>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="#services-section">Services</a></li>
+      <li><a href="#about-section">About</a></li>
+      <li><a href="#how-it-works-section">How it works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
 
-		<!-- ========================= about-section start ========================= -->
-		<section id="about" class="about-section pt-150">
-			<div class="container">
-				<div class="row">
-					<div class="col-lg-6">
-						<div class="about-img wow fadeInUp" data-wow-delay=".5s">
-							<img src="assets/img/about/about.png" alt="">
-						</div>
-					</div>
-					<div class="col-lg-6">
-						<div class="about-content">
-							<div class="section-title">
-								<span class="wow fadeInUp" data-wow-delay=".2s">About Us</span>
-								<h1 class="wow fadeInUp" data-wow-delay=".4s">On-time Delivery and Customer Satisfaction</h1>
-								<p class="wow fadeInUp" data-wow-delay=".6s">
-									We are dedicated to making everyday essentials just a tap away. From meals and groceries to packages and online shopping, our mission is to deliver your needs quickly, safely, and hassle-free. With a focus on reliability and customer care, we ensure every order reaches you on time and with a smile.
-								</p>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</section>
-		<!-- ========================= about-section end ========================= -->
+  <!-- MOBILE MENU DRAWER -->
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true">
+    <ul>
+      <li><a href="#" class="mobile-nav-link"
+          onclick="document.getElementById('mobile-menu').classList.remove('open'); document.getElementById('hamburger').classList.remove('open');">Home</a>
+      </li>
+      <li><a href="features.html" class="mobile-nav-link">Features</a>
+      </li>
+      <li><a href="#services-section" class="mobile-nav-link"
+          onclick="document.getElementById('mobile-menu').classList.remove('open'); document.getElementById('hamburger').classList.remove('open');">Services</a>
+      </li>
+      <li><a href="#about-section" class="mobile-nav-link"
+          onclick="document.getElementById('mobile-menu').classList.remove('open'); document.getElementById('hamburger').classList.remove('open');">About</a>
+      </li>
+      <li><a href="#how-it-works-section" class="mobile-nav-link"
+          onclick="document.getElementById('mobile-menu').classList.remove('open'); document.getElementById('hamburger').classList.remove('open');">How
+          it works</a></li>
+      <li><a href="#pricing" class="mobile-nav-link"
+          onclick="document.getElementById('mobile-menu').classList.remove('open'); document.getElementById('hamburger').classList.remove('open');">Pricing</a>
+      </li>
+    </ul>
+    <a href="#" class="mobile-cta">Get Started</a>
+  </div>
 
-		<!-- ========================= delivery-section start ========================= -->
-		<section id="how" class="delivery-section pt-150">
-			<div class="container">
-				<div class="row align-items-center">
-					<div class="col-lg-5">
-						<div class="delivery-content">
-							<div class="section-title">
-							<span class="wow fadeInUp" data-wow-delay=".2s">Fast Delivery</span>
-							<h1 class="mb-35 wow fadeInUp" data-wow-delay=".4s">Order Now, Receive Within 30 Minutes</h1>
-							<p class="mb-35 wow fadeInUp" data-wow-delay=".6s">
-								Get your essentials delivered at lightning speed! Whether it’s food, groceries, or medicine, our reliable riders ensure your order arrives fresh and on time — right at your doorstep in just 30 minutes.
-							</p>
-							<a href="javascript:void(0)" class="main-btn btn-hover wow fadeInUp" data-wow-delay=".8s">Download App</a>
-							</div>
-						</div>
-					</div>
-					<div class="col-lg-7 order-first order-lg-last">
-						<div class="delivery-img wow fadeInUp" data-wow-delay=".5s">
-							<img src="assets/img/delivery/delivery-img.png" alt="">
-						</div>
-					</div>
-				</div>
-			</div>
-		</section>
-		<!-- ========================= delivery-section end ========================= -->
+  <!-- HERO -->
+  <section class="hero" style="overflow: hidden;">
+    <!-- Background Animated Ellipses -->
+    <div class="ellipse-left"></div>
+    <div class="ellipse-right"></div>
 
-		<!-- ========================= about-section start ========================= -->
-		<section id="received" class="about-section received-section pt-150">
-			<div class="container">
-				<div class="row align-items-center">
-					<div class="col-lg-6">
-						<div class="about-img received-img wow fadeInUp" data-wow-delay=".5s">
-							<img src="assets/img/received/received-img.png" alt="">
-						</div>
-					</div>
-					<div class="col-lg-6">
-						<div class="about-content received-content">
-							<div class="section-title">
-								<span class="wow fadeInUp" data-wow-delay=".2s">Contactless Delivery</span>
-								<h1 class="mb-25 wow fadeInUp" data-wow-delay=".4s">On-time Delivery to Your Doorstep</h1>
-								<p class="wow fadeInUp" data-wow-delay=".6s">We prioritize your safety and convenience with secure, contactless delivery. Enjoy fast and reliable service that ensures your orders arrive on time, every time. Straight to your doorstep, with care and peace of mind.</p>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</section>
-		<br><br><br>
-		<!-- ========================= about-section end ========================= -->
+    <div class="container" style="display:flex; flex-direction:column; align-items:center;">
+      <img src="assets/img/logo/getfood_logo_circle.png" alt="GetFood" class="hero-logo"
+        style="height: 84px; width: auto; padding: 12px; background: rgba(255, 255, 255, 0.9); border-radius: 50%; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); border: 1px solid rgba(0, 0, 0, 0.05); margin-bottom: 24px; object-fit: contain;">
+      <h1>Equip Your Business with GetFood!</h1>
+      <p>Top-quality online business monitoring tools and order management system all-in-one.</p>
 
-    <!-- ========================= footer start ========================= -->
-    <footer id="footer" class="footer pt-100 pb-70">
-			<div class="footer-shape">
-				<img src="assets/img/footer/footer-left.svg" alt="" class="shape shape-1">
-				<img src="assets/img/footer/footer-right.svg" alt="" class="shape shape-2">
-			</div>
+      <div class="hero-btn-group" style="display: flex; flex-direction: column; gap: 16px; align-items: center;">
+        <div class="hero-btns" style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+          <a href="https://play.google.com/store/apps/details?id=ph.getserved.getfood&pcampaignid=web_share"
+            class="btn-black">
+            <img src="https://cdn.simpleicons.org/googleplay/white" alt="Google Play" class="btn-icon">
+            Play Store
+          </a>
+          <a href="https://tinyurl.com/supergetapp" class="btn-black">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/31/Apple_logo_white.svg" alt="Apple"
+              class="btn-icon">
+            App Store
+          </a>
+        </div>
+        <a href="https://appgallery.huawei.com/app/C104097887?sharePrepath=ag&locale=en_US&source=appshare&subsource=C104097887&shareTo=com.android.bluetooth&shareFrom=appmarket&shareIds=7d3e5036d876429cb8ef6ffce2c2c2de_com.android.bluetooth&callType=SHARE&fbclid=IwY2xjawQLaIxleHRuA2FlbQIxMQBzcnRjBmFwcF9pZAEwAAEeeQX2PWUqlgvh2gZ26oPHqUY08H8HiyeJ9BeLK-ja8cctaxHlAwmDHFs7Slk_aem_b68f5NALnPftlU8T19ZUkw"
+          class="btn-black">
+          <img src="https://cdn.simpleicons.org/huawei/white" alt="Huawei" class="btn-icon">
+          Huawei AppGallery
+        </a>
+      </div>
+    </div>
+  </section>
 
-			<div class="container">
-		<div class="row">
-			<!-- Logo + Downloads -->
-			<div class="col-lg-4 col-md-6 mb-4">
-				<div class="footer-widget wow fadeInUp" data-wow-delay=".2s">
-				  <div class="logo mb-3">
-					<a href="index.html">
-					  <img src="assets\img\logo\getfood-logo.png" alt="logo" style="max-width: 180px;">
-					</a>
-				  </div>
-				  <div class="download-btns">
-					<a href="https://tinyurl.com/supergetapp" class="d-block mb-2">
-					  <span class="icon"><i class="lni lni-apple"></i></span>
-					  <span class="text">Download on the <b>App Store</b></span>
-					</a>
-					<a href="https://tinyurl.com/supergetapp" class="d-block mb-2">
-					  <span class="icon"><i class="lni lni-play-store"></i></span>
-					  <span class="text">GET IT ON <b>Play Store</b></span>
-					</a>
-					<!-- Huawei AppGallery -->
-					<a href="https://tinyurl.com/supergetapp" target="_blank" class="d-block">
-						<span style="margin: 0 15px 0 -5px;" class="icon">
-						  <img src="assets/img/logo/huawei-logo.png" 
-							alt="Huawei AppGallery" 
-							style="width: 35px; height: auto; filter: brightness(0) invert(1); margin: 0;">
+  <!-- PHONE PIN SECTION -->
+  <section class="phone-pin-section">
+    <div class="phone-scene">
+      <div class="hero-text-layer" id="hero-text-layer">
+        <div class="logo-get-group" id="hw-get-group"
+          style="display: flex; align-items: center; gap: 16px; margin-top: 16px;">
+          <img src="assets/img/logo/getfood_logo_circle.png" alt="" class="img-word" id="hw-logo"
+            style="height:clamp(80px,15vw,170px);">
+          <img src="assets/img/text/get-text.png" alt="Get" class="img-word desktop-only" id="hw-get"
+            style="margin-top: 0;">
+        </div>
+        <div class="mobile-food-group" id="hw-food-group">
+          <img src="assets/img/text/get-text.png" alt="Get" class="img-word mobile-only" id="hw-get-mobile"
+            style="margin-top: 0;">
+          <img src="assets/img/text/food-text.png" alt="Food" class="img-word" id="hw-food">
+        </div>
+      </div>
+      <div class="phone-wrap">
+        <div class="phone-screen-area">
+          <img src="assets/img/phone-screen.jpg" alt="Phone Screen" class="phone-screen-img">
+          <div class="phone-cover-wrap">
+            <img src="assets/img/phone-cover.jpg" alt="Phone Cover" class="phone-cover-img">
+          </div>
+        </div>
 
-						</span>
-						<span class="text">Available on <b>AppGallery</b></span>
-					  </a>
-					  
-				  </div>
-				</div>
-			</div>			  
+        <img src="assets/img/phone-scene.png" class="phone-frame-img" alt="iPhone" width="360"
+          style="filter:drop-shadow(0 40px 100px rgba(209, 51, 58, 0.35)) drop-shadow(0 20px 60px rgba(0,0,0,0.5));display:block;position:relative;z-index:2;pointer-events:none;">
+
+        <div id="play-btn-overlay">
+          <button id="play-btn" aria-label="Play video">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="40" cy="40" r="38" stroke="rgba(255,255,255,0.9)" stroke-width="2" />
+              <polygon points="32,24 60,40 32,56" fill="#d1333a" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- YouTube inline modal -->
+  <div id="yt-modal" aria-hidden="true">
+    <div id="yt-modal-inner">
+      <button id="yt-close" aria-label="Close video">&times;</button>
+      <iframe id="yt-frame" src="" title="Video" frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <!-- MERCHANT LOGO CAROUSEL — WHITE/GRAY THEME -->
+  <div class="logos-section" id="logos-section">
+    <p class="logos-label">Trusted by the best local restaurants &amp; merchants</p>
+
+    <!-- Row 1 — scrolls RIGHT -->
+    <div class="carousel-track-wrap">
+      <div class="carousel-track row-right">
+        <!-- Set A -->
+        <div class="logo-card"><img src="assets/img/Merchant Logo/afe-trimo.jpg" alt="Afe Trimo"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/ahras-pizza-Photoroom.png" alt="Ahra's Pizza"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/bisnok-Photoroom.png" alt="Bisnok"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/brewhouse.png" alt="Brewhouse"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/cal-tacos-Photoroom.png" alt="Cal Tacos"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/chemist-tea.png" alt="Chemist Tea"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/dexters-pizza.png" alt="Dexter's Pizza"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/dixons-burger.png" alt="Dixon's Burger"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/don-joaquin.png" alt="Don Joaquin"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/dongmans-bellychon-Photoroom.png"
+            alt="Dongman's Bellychon"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/egg-masarap.png" alt="Egg Masarap"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/eggciting-snackbar-Photoroom.png"
+            alt="Eggciting Snackbar"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/emiks.png" alt="Emik's"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/green-leaf-Photoroom.png" alt="Green Leaf"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/hacienda.png" alt="Hacienda"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/hoy-lugaw-Photoroom.png" alt="Hoy Lugaw"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/hukad.png" alt="Hukad"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/johans-calamares.png" alt="Johan's Calamares"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/jucy-pizza-Photoroom.png" alt="Jucy Pizza"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/kahoy-grillhouse-Photoroom.png"
+            alt="Kahoy Grillhouse"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/kapalihan.png" alt="Kapalihan"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/kfc.png" alt="KFC"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/kofinos.png" alt="Kofinos"></div>
+        <!-- Set B (duplicate for seamless loop) -->
+        <div class="logo-card"><img src="assets/img/Merchant Logo/afe-trimo.jpg" alt="Afe Trimo"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/ahras-pizza-Photoroom.png" alt="Ahra's Pizza"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/bisnok-Photoroom.png" alt="Bisnok"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/brewhouse.png" alt="Brewhouse"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/cal-tacos-Photoroom.png" alt="Cal Tacos"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/chemist-tea.png" alt="Chemist Tea"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/dexters-pizza.png" alt="Dexter's Pizza"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/dixons-burger.png" alt="Dixon's Burger"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/don-joaquin.png" alt="Don Joaquin"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/dongmans-bellychon-Photoroom.png"
+            alt="Dongman's Bellychon"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/egg-masarap.png" alt="Egg Masarap"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/eggciting-snackbar-Photoroom.png"
+            alt="Eggciting Snackbar"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/emiks.png" alt="Emik's"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/green-leaf-Photoroom.png" alt="Green Leaf"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/hacienda.png" alt="Hacienda"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/hoy-lugaw-Photoroom.png" alt="Hoy Lugaw"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/hukad.png" alt="Hukad"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/johans-calamares.png" alt="Johan's Calamares"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/jucy-pizza-Photoroom.png" alt="Jucy Pizza"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/kahoy-grillhouse-Photoroom.png"
+            alt="Kahoy Grillhouse"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/kapalihan.png" alt="Kapalihan"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/kfc.png" alt="KFC"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/kofinos.png" alt="Kofinos"></div>
+      </div>
+    </div>
+
+    <!-- Row 2 — scrolls LEFT -->
+    <div class="carousel-track-wrap">
+      <div class="carousel-track row-left">
+        <!-- Set A -->
+        <div class="logo-card"><img src="assets/img/Merchant Logo/la-lemon.png" alt="La Lemon"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/lantaw.png" alt="Lantaw"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/lemonbay.png" alt="Lemonbay"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/macchiato.png" alt="Macchiato"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/mang-kaloy.png" alt="Mang Kaloy"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/max-mango.png" alt="Max Mango"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/mr.ferd.png" alt="Mr. Ferd"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/n-joys.png" alt="N-Joys"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/pastax.png" alt="Pastax"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/potato-corner.png" alt="Potato Corner"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/raf&nats.png" alt="Raf & Nats"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/ragos.png" alt="Ragos"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/shakas-Photoroom.png" alt="Shaka's"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/siaton-farm.png" alt="Siaton Farm"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/sizzlogan.png" alt="Sizzlogan"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/smiles-hamburger.png" alt="Smiles Hamburger"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/socials.png" alt="Socials"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/special-empanada-Photoroom.png"
+            alt="Special Empanada"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/tea-saurus.png" alt="Tea-Saurus"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/the-crunch.png" alt="The Crunch"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/thirstea.png" alt="Thirstea"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/travis.png" alt="Travis"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/xiahs-sushi.png" alt="Xiah's Sushi"></div>
+        <!-- Set B (duplicate for seamless loop) -->
+        <div class="logo-card"><img src="assets/img/Merchant Logo/la-lemon.png" alt="La Lemon"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/lantaw.png" alt="Lantaw"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/lemonbay.png" alt="Lemonbay"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/macchiato.png" alt="Macchiato"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/mang-kaloy.png" alt="Mang Kaloy"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/max-mango.png" alt="Max Mango"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/mr.ferd.png" alt="Mr. Ferd"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/n-joys.png" alt="N-Joys"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/pastax.png" alt="Pastax"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/potato-corner.png" alt="Potato Corner"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/raf&nats.png" alt="Raf & Nats"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/ragos.png" alt="Ragos"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/shakas-Photoroom.png" alt="Shaka's"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/siaton-farm.png" alt="Siaton Farm"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/sizzlogan.png" alt="Sizzlogan"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/smiles-hamburger.png" alt="Smiles Hamburger"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/socials.png" alt="Socials"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/special-empanada-Photoroom.png"
+            alt="Special Empanada"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/tea-saurus.png" alt="Tea-Saurus"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/the-crunch.png" alt="The Crunch"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/thirstea.png" alt="Thirstea"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/travis.png" alt="Travis"></div>
+        <div class="logo-card"><img src="assets/img/Merchant Logo/xiahs-sushi.png" alt="Xiah's Sushi"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES SECTION -->
+  <section id="services-section" style="padding:40px 0 100px; margin-top:-280px; position:relative; z-index: 10;">
+    <div class="services-container">
+
+      <!-- Left side (Pinned Header) -->
+      <div class="services-left">
+        <div
+          style="display: inline-flex; align-items: center; gap: 8px; background: rgba(209,51,58,0.12); border: 1px solid rgba(209,51,58,0.25); border-radius: 999px; padding: 4px 14px; margin-bottom: 16px;">
+          <span
+            style="font-size: 12px; font-weight: 600; color: #d1333a; letter-spacing: 0.5px; text-transform: uppercase;">Delivery
+            Services</span>
+        </div>
+        <h2>All Essentials<br>You Need.</h2>
+        <p>From hot meals and fresh produce to wholesale supplies and nationwide shopping — access everything you
+          require with just a tap, delivered reliably to your doorstep.</p>
+      </div>
+
+      <!-- Right side (Scrolling Cards) -->
+      <div class="services-right">
+        <!-- 1. Food -->
+        <div class="service-card">
+          <div class="service-icon">
+            <img src="assets/img/service/service-icon-1.svg" alt="Food" style="width: 28px; height: 28px;">
+          </div>
+          <h3>Food</h3>
+          <p>Order your favorite meals from local restaurants and get them delivered hot and fresh to your door.</p>
+        </div>
+
+        <!-- 2. Grocery -->
+        <div class="service-card">
+          <div class="service-icon">
+            <img src="assets/img/service/service-icon-2.svg" alt="Grocery" style="width: 28px; height: 28px;">
+          </div>
+          <h3>Grocery</h3>
+          <p>Get fresh produce and daily essentials delivered straight to your doorstep with ease and convenience.</p>
+        </div>
+
+        <!-- 3. Package Delivery -->
+        <div class="service-card">
+          <div class="service-icon">
+            <img src="assets/img/service/service-icon-3.svg" alt="Package Delivery" style="width: 28px; height: 28px;">
+          </div>
+          <h3>Package Delivery</h3>
+          <p>Fast and secure package delivery right to your doorstep, anytime you need it.</p>
+        </div>
+
+        <!-- 4. Nationwide Pabili -->
+        <div class="service-card">
+          <div class="service-icon">
+            <img src="assets/img/service/service-icon-4.svg" alt="Nationwide Pabili" style="width: 28px; height: 28px;">
+          </div>
+          <h3>Nationwide Pabili</h3>
+          <p>Shop and purchase products from anywhere in the country, delivered straight to your doorstep.</p>
+        </div>
+
+        <!-- 5. Wholesale Delivery -->
+        <div class="service-card">
+          <div class="service-icon">
+            <img src="assets/img/service/service-icon-5.svg" alt="Wholesale Delivery"
+              style="width: 28px; height: 28px;">
+          </div>
+          <h3>Wholesale Delivery</h3>
+          <p>Order in bulk and enjoy convenient wholesale delivery services, ensuring businesses and resellers get the
+            supplies they need at competitive prices.</p>
+        </div>
+
+        <!-- 6. Online Shopping -->
+        <div class="service-card">
+          <div class="service-icon">
+            <img src="assets/img/service/service-icon-6.svg" alt="Online Shopping" style="width: 28px; height: 28px;">
+          </div>
+          <h3>Online Shopping</h3>
+          <p>Enjoy the convenience of buying your favorite products online and have them delivered straight to your
+            door.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-section"
+    style="background:#f9f9f9; border-top: 1px solid rgba(0,0,0,0.05); border-bottom: 1px solid rgba(0,0,0,0.05);">
+    <div class="stats-container">
+
+      <!-- Left side (Scrolling Stats) -->
+      <div class="stats-left">
+        <div class="stat-cell">
+          <div class="stat-num">19<span>k+</span></div>
+          <div class="stat-label">total downloads</div>
+          <div class="stat-desc">Join thousands of users enjoying fast food delivery, groceries, and hyper-local
+            shopping on our platform.</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num">3<span>-in-1</span></div>
+          <div class="stat-label">unified platforms</div>
+          <div class="stat-desc">Three connected platforms designed for customers, merchants, and delivery partners.
+          </div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num">24<span>/7</span></div>
+          <div class="stat-label">dedicated support</div>
+          <div class="stat-desc">Round-the-clock merchant support and live customer assistance to ensure smooth daily
+            operations.</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num">100<span>%</span></div>
+          <div class="stat-label">real-time tracking</div>
+          <div class="stat-desc">Built using modern technology for highly accurate, live tracking from store preparation
+            right to your doorstep.</div>
+        </div>
+      </div>
+
+      <!-- Right side (Pinned Header) -->
+      <div class="stats-right">
+        <div
+          style="display: inline-flex; align-items: center; gap: 8px; background: rgba(209,51,58,0.12); border: 1px solid rgba(209,51,58,0.25); border-radius: 999px; padding: 4px 14px; margin-bottom: 16px;">
+          <span
+            style="font-size: 12px; font-weight: 600; color: #d1333a; letter-spacing: 0.5px; text-transform: uppercase;">Ecosystem</span>
+        </div>
+        <h2>One platform. <br>Endless possibilities.</h2>
+        <p>GetFood brings together food delivery, hyper-local shopping, and business management into a single, unified
+          super app powering communities nationwide.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT GETFOOD SECTION -->
+  <section id="about-section" style="padding: 120px 0; background: #ffffff;">
+    <div class="container">
+      <div class="about-grid">
+        <!-- Text Content -->
+        <div class="about-content">
+          <div class="section-label">About GetFood</div>
+          <h2 class="section-title">On-Time Delivery and Customer Satisfaction</h2>
+          <p class="section-sub">We are dedicated to making everyday essentials just a tap away. From meals and
+            groceries to packages and online shopping, our mission is to deliver your needs quickly, safely, and
+            hassle-free. With a focus on reliability and customer care, we ensure every order reaches you on time and
+            with a smile.</p>
+
+          <div class="about-commitment">
+            <h3>Our Commitment</h3>
+            <p>GetFood is built to provide reliable service, transparent communication, and continuous improvements to
+              enhance your experience. We are committed to delivering convenience you can trust.</p>
+          </div>
+        </div>
+
+        <!-- Visual Element -->
+        <div class="about-visual">
+          <div class="about-visual-container">
+            <img src="assets/img/about/phone mackop.png" alt="GetFood App Mockup" class="about-phone-mockup">
+          </div>
+        </div>
+      </div>
+
+      <div class="about-features-section">
+        <h3 class="features-heading">What You Can Do with GetFood</h3>
+        <div class="about-features-grid">
+          <div class="about-feat-card">
+            <div class="feat-icon">
+              <!-- Restaurant Icon -->
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+                <path d="M7 2v20"></path>
+                <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+              </svg>
+            </div>
+            <p>Order food from your favorite restaurants</p>
+          </div>
+          <div class="about-feat-card">
+            <div class="feat-icon">
+              <!-- Grocery Icon -->
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                <path d="M3 6h18"></path>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+            </div>
+            <p>Shop for groceries and retail items</p>
+          </div>
+          <div class="about-feat-card">
+            <div class="feat-icon">
+              <!-- Package Icon -->
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="m7.5 4.27 9 5.15"></path>
+                <path
+                  d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z">
+                </path>
+                <path d="m3.3 7 8.7 5 8.7-5"></path>
+                <path d="M12 22V12"></path>
+              </svg>
+            </div>
+            <p>Send and receive packages</p>
+          </div>
+          <div class="about-feat-card">
+            <div class="feat-icon">
+              <!-- Tracking Icon -->
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+            <p>Track your orders in real time</p>
+          </div>
+          <div class="about-feat-card">
+            <div class="feat-icon">
+              <!-- Secure Icon -->
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <p>Enjoy a smooth and secure ordering experience</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS SECTION -->
+  <section id="how-it-works-section"
+    style="padding: 120px 0; background: #fafafa; position: relative; overflow: hidden;">
+    <div class="container">
+      <div style="text-align: center; max-width: 680px; margin: 0 auto 80px;">
+        <div class="section-label">How It Works</div>
+        <h2 class="section-title">Fast Delivery<br>Order Now, Receive in as Fast as 30 Minutes</h2>
+        <p class="section-sub" style="margin-top:20px;">Get your essentials delivered quickly and reliably. From freshly
+          prepared meals and groceries to medicines and retail items, our platform connects you with nearby merchants
+          and dispatches a rider as soon as your order is confirmed.</p>
+      </div>
+
+      <div class="hiw-zigzag" id="hiw-zigzag">
+        <!-- Spaghetti Thread SVG -->
+        <div class="hiw-svg-container">
+          <svg width="100%" height="100%" id="hiw-spaghetti-svg" style="overflow: visible;">
+            <path class="hiw-spaghetti-path" id="hiw-progress-path" d="" />
+          </svg>
+        </div>
+
+        <!-- 1 -->
+        <div class="hiw-step">
+          <div class="hiw-dot"></div>
+          <div class="hiw-step-content">
+            <div class="hiw-step-num">1</div>
+            <h3>Place Your Order</h3>
+            <p>Browse available stores, add items to your cart, and complete checkout securely within the app.</p>
+          </div>
+        </div>
+        <!-- 2 -->
+        <div class="hiw-step">
+          <div class="hiw-dot"></div>
+          <div class="hiw-step-content">
+            <div class="hiw-step-num">2</div>
+            <h3>Merchant Preparation</h3>
+            <p>Your selected store prepares your order promptly while you receive real-time status updates.</p>
+          </div>
+        </div>
+        <!-- 3 -->
+        <div class="hiw-step">
+          <div class="hiw-dot"></div>
+          <div class="hiw-step-content">
+            <div class="hiw-step-num">3</div>
+            <h3>Rider Dispatch</h3>
+            <p>Once ready, a nearby rider is assigned to pick up your order and begin delivery immediately.</p>
+          </div>
+        </div>
+        <!-- 4 -->
+        <div class="hiw-step">
+          <div class="hiw-dot"></div>
+          <div class="hiw-step-content">
+            <div class="hiw-step-num">4</div>
+            <h3>Live Tracking</h3>
+            <p>Track your order in real time from pickup to arrival at your doorstep.</p>
+          </div>
+        </div>
+        <!-- 5 -->
+        <div class="hiw-step">
+          <div class="hiw-dot"></div>
+          <div class="hiw-step-content">
+            <div class="hiw-step-num">5</div>
+            <h3>Safe and Timely Arrival</h3>
+            <p>Your items are delivered carefully and efficiently, ensuring freshness, quality, and convenience.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" style="padding:100px 0;">
+    <div class="container">
+      <div class="section-label" style="text-align:center;">Testimonials</div>
+      <h2 class="section-title" style="text-align:center;">Don't take our word for it.</h2>
+      <div class="testi-grid">
+        <!-- 1 -->
+        <div class="testi-card">
+          <div class="testi-header">
+            <div class="testi-avatar">
+              <img src="assets/img/testimonial/agnes.png" alt="AL"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+              <span class="testi-initials" style="display:none;">AL</span>
+            </div>
+            <div class="testi-meta">
+              <h4>Agnes Luceño</h4>
+              <span>November 8, 2023</span>
+            </div>
+          </div>
+          <p class="testi-text">This app services our location even if we live a bit far from the city center. It's been
+            helpful and their customer service gives good updates in case some orders are not available. Their riders
+            also communicate very well about their location and delivery progress.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+
+        <!-- 2 -->
+        <div class="testi-card">
+          <div class="testi-header">
+            <div class="testi-avatar">
+              <img src="assets/img/testimonial/tamayo.png" alt="TC"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+              <span class="testi-initials" style="display:none;">TC</span>
+            </div>
+            <div class="testi-meta">
+              <h4>Tamayo, Charles</h4>
+              <span>July 19, 2024</span>
+            </div>
+          </div>
+          <p class="testi-text">I typically don't write reviews for apps, but I must say, this app is exceptionally
+            good. It's the best one I've used so far, truly a gift for all users. The creator and management team have
+            done a wonderful job! Keep up the good work, guys! The service is also beyond words and highly appreciated.
+          </p>
+          <div class="stars">★★★★★</div>
+        </div>
+
+        <!-- 3 -->
+        <div class="testi-card">
+          <div class="testi-header">
+            <div class="testi-avatar">
+              <img src="assets/img/testimonial/jeffrey.png" alt="JR"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+              <span class="testi-initials" style="display:none;">JR</span>
+            </div>
+            <div class="testi-meta">
+              <h4>Jeffrey Rivera</h4>
+              <span>May 4, 2023</span>
+            </div>
+          </div>
+          <p class="testi-text">This is my first Food delivery service app. UI is user friendly. To the developers and
+            rhe company, GOOD JOB! Delivery FEE is quite cheaper compared with the other alternative app (based from
+            friends feedback). Encouraging also fellow Dumagueteneo to download and support this app. 👍🏼👍🏼👍🏼</p>
+          <div class="stars">★★★★★</div>
+        </div>
+
+        <!-- 4 (Hidden) -->
+        <div class="testi-card testi-hidden">
+          <div class="testi-header">
+            <div class="testi-avatar">
+              <img src="assets/img/testimonial/hyacinth.png" alt="HS"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+              <span class="testi-initials" style="display:none;">HS</span>
+            </div>
+            <div class="testi-meta">
+              <h4>Hyacinth Nathalie Salve</h4>
+              <span>July 15, 2024</span>
+            </div>
+          </div>
+          <p class="testi-text">Very fast customer service, affordable and easy to use. Awesome app though it needs some
+            improvements. Overall, highly recommended.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+
+        <!-- 5 (Hidden) -->
+        <div class="testi-card testi-hidden">
+          <div class="testi-header">
+            <div class="testi-avatar">
+              <img src="assets/img/testimonial/reynante.png" alt="RV"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+              <span class="testi-initials" style="display:none;">RV</span>
+            </div>
+            <div class="testi-meta">
+              <h4>Reynante Villalongja</h4>
+              <span>August 9, 2024</span>
+            </div>
+          </div>
+          <p class="testi-text">Vouchers for discounted delivery and you can earn points. Fast and easy to use app.</p>
+          <div class="stars">★★★★★</div>
+        </div>
+
+        <!-- 6 (Hidden) -->
+        <div class="testi-card testi-hidden">
+          <div class="testi-header">
+            <div class="testi-avatar">
+              <img src="assets/img/testimonial/joan.png" alt="JA"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+              <span class="testi-initials" style="display:none;">JA</span>
+            </div>
+            <div class="testi-meta">
+              <h4>Joan Avanzado</h4>
+              <span>August 15, 2021</span>
+            </div>
+          </div>
+          <p class="testi-text">Awesome app but it needs improvement. I hope that you can select other payment method
+            other than cod like through banks, gcash and other online payment platforms. Thanks</p>
+          <div class="stars">★★★★★</div>
+        </div>
+
+        <!-- 7 (Hidden) -->
+        <div class="testi-card testi-hidden">
+          <div class="testi-header">
+            <div class="testi-avatar">
+              <img src="assets/img/testimonial/ocampo.png" alt="OJ"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+              <span class="testi-initials" style="display:none;">OJ</span>
+            </div>
+            <div class="testi-meta">
+              <h4>Ocampo, Jevie Jan A.</h4>
+              <span>August 1, 2024</span>
+            </div>
+          </div>
+          <p class="testi-text">Overall design and features are good for me but maybe improve the UI design to look more
+            modernize and minimalist but that's only my opinion, thank you</p>
+          <div class="stars">★★★★★</div>
+        </div>
+
+        <!-- 8 (Hidden) -->
+        <div class="testi-card testi-hidden">
+          <div class="testi-header">
+            <div class="testi-avatar">
+              <img src="assets/img/testimonial/ann.png" alt="AI"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+              <span class="testi-initials" style="display:none;">AI</span>
+            </div>
+            <div class="testi-meta">
+              <h4>Ann Infante</h4>
+              <span>June 15, 2021</span>
+            </div>
+          </div>
+          <p class="testi-text">Amazing Service. had my first order today and I appreciate that the staff are working so
+            hard for this app. Hope this app gets the recognition that it deserve. Thank you for your hard work!</p>
+          <div class="stars">★★★★★</div>
+        </div>
+
+        <!-- 9 (Hidden) -->
+        <div class="testi-card testi-hidden">
+          <div class="testi-header">
+            <div class="testi-avatar">
+              <img src="assets/img/testimonial/remon.png" alt="RA"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+              <span class="testi-initials" style="display:none;">RA</span>
+            </div>
+            <div class="testi-meta">
+              <h4>Reymon Asis</h4>
+              <span>September 28, 2022</span>
+            </div>
+          </div>
+          <p class="testi-text">Good apps and very friendly use and faster delivery riders</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+
+      <div class="testi-btn-wrap">
+        <button class="btn-show-more" id="show-more-testimonials">Show More</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing-section" id="pricing" style="padding:120px 0;">
+    <div class="container">
+      <div class="section-label" style="text-align:center;">Business model</div>
+      <h2 class="section-title" style="text-align:center;">Empower Your Business</h2>
+      <p class="section-sub" style="color:var(--muted); text-align:center; max-width:600px; margin: 0 auto 64px;">Choose
+        the perfect plan to streamline your operations and enhance your customer experience.</p>
+
+      <div class="pricing-grid">
+        <!-- Basic -->
+        <div class="price-card">
+          <div class="price-header">
+            <h3 class="price-name">Basic</h3>
+          </div>
+          <div class="price-body">
+            <ul class="price-list">
+              <li>Merchant Mobile App</li>
+              <li>Merchant Web Portal</li>
+              <li>Online Delivery</li>
+              <li>Sales Monitoring</li>
+              <li>Product Management</li>
+              <li>Customer Support</li>
+              <li>Point-of-Sales (POS)</li>
+              <li>Up to 20 trans./day only</li>
+            </ul>
+          </div>
+          <div class="price-footer">
+            <div class="price-tag">FREE</div>
+          </div>
+        </div>
+
+        <!-- Pro (Featured) -->
+        <div class="price-card featured">
+          <div class="price-header">
+            <h3 class="price-name">Pro</h3>
+          </div>
+          <div class="price-body">
+            <ul class="price-list">
+              <li class="subhead">All Basic Features</li>
+              <li>Merchant Device</li>
+              <li>Point-of-Sales (POS)</li>
+              <li>Inventory System</li>
+              <li>Cashflow Monitoring</li>
+              <li>Advertising Tool</li>
+              <li>Unlimited POS Transactions</li>
+            </ul>
+          </div>
+          <div class="price-footer">
+            <div class="price-tag">Php 900.00<span>/ mo</span></div>
+          </div>
+        </div>
+
+        <!-- Enterprise -->
+        <div class="price-card">
+          <div class="price-header">
+            <h3 class="price-name">Enterprise</h3>
+          </div>
+          <div class="price-body">
+            <ul class="price-list">
+              <li class="subhead">All Pro Features</li>
+              <li>Customer Analytics</li>
+              <li>Dine-In / Pre-Order</li>
+              <li>SMS & In-app Notif</li>
+              <li>Purchasing Tool</li>
+              <li>Social Media Mgt.</li>
+            </ul>
+          </div>
+          <div class="price-footer">
+            <div class="price-tag">Php 1,900.00<span>/ mo</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pos-rental-banner">
+        Merchant POS Device Rental at <strong>Php 950.00 / mo</strong>
+      </div>
+    </div>
+  </section>
 
 
-			<!-- Socials -->
-			<div class="col-lg-4 col-md-6 mb-4">
-				<div class="footer-widget wow fadeInUp" data-wow-delay=".6s">
-					<h3 class="mb-3">Connect With Us</h3>
-					<p class="mb-3">Follow us on social media to stay updated with our latest offers.</p>
-					<div class="footer-social d-flex gap-4">
-						<!-- Facebook -->
-					  <a href="https://www.facebook.com/getfoodph" target="_blank">
-						<i class="lni lni-facebook-filled" style="font-size: 2rem; margin: 1rem;"></i>
-					  </a>
-					  <!-- Twitter - X -->
-					  <a href="https://www.twitter.com/getfoodph" target="_blank">
-						<i class="lni lni-twitter-filled" style="font-size: 2rem; margin: 1rem;"></i>
-					  </a>
-					  <!-- Instagram -->
-					  <a href="https://www.instagram.com/getfoodph" target="_blank">
-						<i class="lni lni-instagram-filled" style="font-size: 2rem; margin: 1rem;"></i>
-					  </a>
-					  <!-- YouTube -->
-					  <a href="https://www.youtube.com/@getfoodph" target="_blank" style="margin: 1rem;">
-						<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 24 24">
-						  <path d="M23.498 6.186a2.998 2.998 0 0 0-2.116-2.12C19.354 3.5 12 3.5 12 3.5s-7.354 0-9.382.566a2.998 2.998 0 0 0-2.116 2.12C0 8.216 0 12 0 12s0 3.784.502 5.814a2.998 2.998 0 0 0 2.116 2.12C4.646 20.5 12 20.5 12 20.5s7.354 0 9.382-.566a2.998 2.998 0 0 0 2.116-2.12C24 15.784 24 12 24 12s0-3.784-.502-5.814zM9.75 15.568V8.432L15.818 12 9.75 15.568z"/>
-						</svg>
-					  </a>
-					  <!-- TikTok -->
-					  <a href="https://www.tiktok.com/@getfoodph" target="_blank" style="margin: 1rem;">
-						<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 24 24">
-						  <path d="M12.9 2h3.1a5.6 5.6 0 0 0 5.6 5.6V11a9.7 9.7 0 0 1-5.6-1.8v7.1a7.7 7.7 0 1 1-7.7-7.7c.3 0 .6 0 .9.1V12a3.6 3.6 0 1 0 2.7 3.5V2z"/>
-						</svg>
-					  </a>
-					</div>
-				  </div>
-				  
-			</div>
-		</div>
+  <!-- CTA SECTION -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-container">
+        <div class="cta-content">
+          <span class="cta-label">Experience the Future</span>
+          <h2>Manage it all, in this all new system.</h2>
+          <p>Equip your business with the most powerful order management and delivery platform. Built for growth,
+            efficiency, and seamless merchant-to-customer connection.</p>
+          <div class="cta-btns">
+            <a href="https://play.google.com/store/apps/details?id=ph.getserved.getfood&pcampaignid=web_share"
+              class="btn-black">
+              <img src="https://cdn.simpleicons.org/googleplay/white" alt="Google Play" class="btn-icon">
+              Play Store
+            </a>
+            <a href="https://tinyurl.com/supergetapp" class="btn-black">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/3/31/Apple_logo_white.svg" alt="Apple"
+                class="btn-icon">
+              App Store
+            </a>
+            <a href="https://appgallery.huawei.com/app/C104097887?sharePrepath=ag&locale=en_US&source=appshare&subsource=C104097887&shareTo=com.android.bluetooth&shareFrom=appmarket&shareIds=7d3e5036d876429cb8ef6ffce2c2c2de_com.android.bluetooth&callType=SHARE&fbclid=IwY2xjawQLaIxleHRuA2FlbQIxMQBzcnRjBmFwcF9pZAEwAAEeeQX2PWUqlgvh2gZ26oPHqUY08H8HiyeJ9BeLK-ja8cctaxHlAwmDHFs7Slk_aem_b68f5NALnPftlU8T19ZUkw"
+              class="btn-black">
+              <img src="https://cdn.simpleicons.org/huawei/white" alt="Huawei" class="btn-icon">
+              Huawei AppGallery
+            </a>
+          </div>
+        </div>
+        <div class="cta-visual">
+          <div class="cta-phone-container">
+            <div class="cta-screen-anim">
+              <img src="assets/img/phone-screen.jpg" alt="Screen" class="cta-screen-img screen-1">
+              <img src="assets/img/phone-cover.jpg" alt="Cover" class="cta-screen-img screen-2">
+            </div>
+            <img src="assets/img/hand_phone.png" alt="GetFood App" class="cta-image">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-		<!-- Bottom -->
-			<div class="row mt-4">
-				<div class="col-lg-12 text-center">
-					<p style="color:#fff">
-						© Copyright <script>document.write(new Date().getFullYear())</script>, 
-						All Rights Reserved by getFOOD.
-					</p>
-				</div>
-			</div>
-		</div>
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo" style="margin-bottom: 24px;">
+            <img src="assets/img/logo/getfood-logo.png" alt="GetFood Logo"
+              style="height: 40px; filter: brightness(0) invert(1);">
+          </div>
+          <p>Empowering local businesses and simplifying everyday life through seamless delivery and innovative
+            technology. Join our growing ecosystem today.</p>
+        </div>
+        <div class="footer-links-wrap">
+          <div class="footer-column">
+            <h4>Navigation</h4>
+            <ul class="footer-links">
+              <li><a href="#">Home</a></li>
+              <li><a href="#services-section">Services</a></li>
+              <li><a href="#about-section">About</a></li>
+              <li><a href="#how-it-works-section">How it works</a></li>
+              <li><a href="#pricing">Pricing</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>Legal
+            </h4>
+            <ul class="footer-links">
+              <li><a href="legal/terms/index.html">Terms and Conditions</a></li>
+              <li><a href="legal/privacy-policy/index.html">Privacy Policy</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copy">Copyright © <strong>GetFood</strong> 2026. All rights reserved.</div>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com/getfoodph" target="_blank" class="social-btn" aria-label="Facebook">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+            </svg>
+          </a>
+          <a href="https://x.com/getfoodph" target="_blank" class="social-btn" aria-label="Twitter (X)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z">
+              </path>
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/getfoodph" target="_blank" class="social-btn" aria-label="Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+          <a href="https://www.youtube.com/@getfoodph" target="_blank" class="social-btn" aria-label="YouTube">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.5 12 3.5 12 3.5s-7.505 0-9.377.55a3.016 3.016 0 0 0-2.122 2.136C0 8.122 0 12 0 12s0 3.878.501 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.55 9.377.55 9.377.55s7.505 0 9.377-.55a3.016 3.016 0 0 0 2.122-2.136C24 15.878 24 12 24 12s0-3.878-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+            </svg>
+          </a>
+          <a href="https://www.tiktok.com/@getfoodph?is_from_webapp=1&sender_device=pc" target="_blank"
+            class="social-btn" aria-label="TikTok">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
 
+  <!-- Force scroll to top on every page load/refresh -->
+  <script>
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+  </script>
 
-	</footer>
+  <script src="assets/js/main.js"></script>
 
-<script>
-  // Auto update year
-  document.getElementById("year").textContent = new Date().getFullYear();
-</script>
+</body>
 
-    <!-- ========================= footer end ========================= -->
-
-    <!-- ========================= scroll-top ========================= -->
-    <a href="#" class="scroll-top btn-hover">
-      <i class="lni lni-chevron-up"></i>
-    </a>
-
-    <!-- ========================= JS here ========================= -->
-    <script src="assets/js/bootstrap.5.0.0.alpha-2-min.js"></script>
-    <script src="assets/js/count-up.min.js"></script>
-    <script src="assets/js/wow.min.js"></script>
-    <script src="assets/js/main.js"></script>
-	<script src="clients-flow.js"></script>
-  </body>
 </html>
