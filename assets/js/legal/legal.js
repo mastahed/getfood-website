@@ -116,3 +116,20 @@
            });
          }
        });
+/* ============================================================
+   CROSS-REFERENCE LINKS — on mobile, open the target section
+   ============================================================ */
+document.querySelectorAll('a.ref-link, .legal-intro a[href^="#"]').forEach(function (link) {
+  link.addEventListener('click', function (e) {
+    var target = document.querySelector(link.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    var navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) || 80;
+    var btn = target.querySelector('.section-toggle');
+    if (window.innerWidth <= 768 && btn && btn.getAttribute('aria-expanded') !== 'true') {
+      btn.click(); // opens the section and scrolls to it
+      return;
+    }
+    window.scrollTo({ top: target.offsetTop - navH - 16, behavior: 'smooth' });
+  });
+});

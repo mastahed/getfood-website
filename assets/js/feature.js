@@ -11,6 +11,15 @@ function toggleMenu() {
     hamburger.classList.toggle('open');
 }
 
+// Wire up handlers here (inline onclick attributes are blocked by the CSP)
+document.getElementById('hamburger').addEventListener('click', toggleMenu);
+document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+    link.addEventListener('click', toggleMenu);
+});
+document.getElementById('nav-logo').addEventListener('click', function () {
+    window.location.href = 'index.html';
+});
+
 // Force scroll-to-top on refresh
 window.history.scrollRestoration = "manual";
 window.scrollTo(0, 0);

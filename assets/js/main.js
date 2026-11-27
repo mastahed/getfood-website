@@ -1,3 +1,12 @@
+// Force scroll to top on every page load/refresh (moved from an inline <script> for the CSP)
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.scrollTo(0, 0);
+
+// Logo click → back to top (replaces inline onclick, which the CSP blocks)
+document.getElementById('nav-logo').addEventListener('click', function () {
+  window.scrollTo(0, 0);
+});
+
 (function () {
   document.body.style.overflowY = 'scroll';
   document.body.style.pointerEvents = 'none';
@@ -577,7 +586,7 @@ window.addEventListener('load', function () {
   const playBtn = document.getElementById('play-btn');
 
   function openModal() {
-    frame.src = `https://www.youtube-nocookie.com/embed/${YT_ID}?autoplay=1&rel=0&modestbranding=1`;
+    frame.src = `https://www.youtube-nocookie.com/embed/${YT_ID}?autoplay=1&rel=0&playsinline=1&origin=${encodeURIComponent(location.origin)}`;
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
   }
