@@ -1213,3 +1213,69 @@ a.audience-switch:hover i {
     border-style: solid;
   }
 }
+
+/* ============================================================
+   DELETE ACCOUNT PAGE — single column, sections always open
+   (the steps must stay visible on mobile, not in an accordion)
+   ============================================================ */
+.legal-layout--single {
+  grid-template-columns: 1fr;
+}
+
+.legal-layout--single .legal-content {
+  margin-inline: auto;
+  width: 100%;
+}
+
+.section-body ol.step-list {
+  list-style: none;
+  margin: 0.65rem 0 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  counter-reset: step-counter;
+}
+
+.section-body ol.step-list li {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--color-gray-700);
+  counter-increment: step-counter;
+}
+
+.section-body ol.step-list li::before {
+  content: counter(step-counter);
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .legal-content--open .legal-section {
+    padding: 1.5rem var(--container-pad);
+  }
+
+  .legal-content--open .section-header-desktop {
+    display: block;
+  }
+
+  .legal-content--open .section-body {
+    display: block;
+  }
+
+  .legal-content--open .section-body-inner,
+  .legal-content--open .section-body.open .section-body-inner {
+    overflow: visible;
+    padding: 0;
+  }
+}
